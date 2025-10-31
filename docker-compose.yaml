@@ -1,0 +1,56 @@
+services:
+  resultados:
+    build:
+      context: .
+      dockerfile: ./servicos/resultados/Dockerfile
+    container_name: brasileirao-resultados
+    ports:
+      - "5001:5001"
+    networks:
+      - brasileirao-network
+    restart: unless-stopped
+
+  jogos-futuros:
+    build:
+      context: .
+      dockerfile: ./servicos/jogos-futuros/Dockerfile
+    container_name: brasileirao-jogos-futuros
+    ports:
+      - "5002:5002"
+    networks:
+      - brasileirao-network
+    restart: unless-stopped
+
+  comentarios:
+    build:
+      context: .
+      dockerfile: ./servicos/comentarios/Dockerfile
+    container_name: brasileirao-comentarios
+    ports:
+      - "5003:5003"
+    volumes:
+      - comentarios-data:/data
+    networks:
+      - brasileirao-network
+    restart: unless-stopped
+
+  votacoes:
+    build:
+      context: .
+      dockerfile: ./servicos/votacoes/Dockerfile
+    container_name: brasileirao-votacoes
+    ports:
+      - "5004:5004"
+    volumes:
+      - votacoes-data:/data
+    networks:
+      - brasileirao-network
+    restart: unless-stopped
+
+networks:
+  brasileirao-network:
+    driver: bridge
+
+volumes:
+  comentarios-data:
+  votacoes-data:
